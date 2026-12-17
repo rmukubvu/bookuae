@@ -288,8 +288,8 @@ const TRIP_DAYS = [
         cost: 'Metro fare',
         type: 'transit',
         details:
-          'Leave the hotel by about 10:15 to reach Dubai International Airport by 11:30 for your 14:35 flight.',
-        tip: 'Open question to confirm: verify that 14:35 is the Dubai departure time and not the Johannesburg landing time.',
+          'Leave the hotel by about 10:15 to reach Dubai International Airport by 11:30 for your 14:20 flight.',
+        tip: 'its 14:20 Dubai time',
       },
     ],
   },
