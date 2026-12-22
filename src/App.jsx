@@ -34,7 +34,7 @@ const TRIP_DAYS = [
     date: 'Thu 11 Feb',
     shortLabel: 'Thu 11',
     title: 'Arrive in Dubai',
-    subtitle: 'Red Line transit & late dinner near Barsha Heights',
+    subtitle: 'Official airport taxi & late dinner near Barsha Heights',
     badge: 'Arrival Day',
     accent: 'from-amber-500/20 to-slate-900',
     blocks: [
@@ -46,23 +46,23 @@ const TRIP_DAYS = [
         cost: 'Included',
         type: 'flight',
         details:
-          'Outbound flight departs Johannesburg at 10:10 and lands in Dubai at ~20:15 local time (Dubai is 2 hours ahead of South Africa). Clear immigration and head straight to the airport metro station.',
-        tip: 'Skip the hotel airport car (AED 250 one way). The Red Line metro runs directly from the airport.',
+          'Outbound flight departs Johannesburg at 10:10 and lands in Dubai at ~20:15 local time (Dubai is 2 hours ahead of South Africa). Clear immigration and head to the official airport taxi rank.',
+        tip: 'Skip the hotel airport car (AED 250 one way) and pre-booked transfers. The official rank taxi is metered.',
       },
       {
         id: 'thu-2',
-        time: '20:45 – 21:45',
-        title: 'Buy Nol Silver Cards & Take Red Line',
-        location: 'Airport → Dubai Internet City',
-        cost: '~AED 25 each',
+        time: '20:45 – 21:30',
+        title: 'Official Airport Taxi to Hotel',
+        location: 'DXB Terminal 3 → Barsha Heights',
+        cost: '~AED 110 for two',
         type: 'transit',
         details:
-          'Purchase a Nol Silver card each at the airport metro station (~AED 25 each). Ride the Red Line directly to Dubai Internet City station.',
-        tip: 'Dubai Internet City is about a 10-minute walk from Golden Tulip Media Hotel.',
+          'Take a metered taxi from the official airport rank (AED 20 start + AED 2.62/km, ~32 km to Barsha Heights, plus Salik tolls). Budget AED 110 all-in — a net +AED 95 over the AED 15 metro fare for two it replaces. No navigating the metro with luggage on your first night back together.',
+        tip: 'Buy Nol Silver cards (~AED 25 each) at Dubai Internet City station on Friday instead.',
       },
       {
         id: 'thu-3',
-        time: '22:00+',
+        time: '21:30+',
         title: 'Hotel Check-In & Late Dinner',
         location: 'Barsha Heights (Tecom)',
         cost: 'Fast-food budget',
@@ -166,7 +166,7 @@ const TRIP_DAYS = [
     date: 'Sun 14 Feb',
     shortLabel: 'Sun 14',
     title: 'Miracle Garden, Marina & Yacht Dinner',
-    subtitle: 'Floral gardens, JBR Beach & Package B sunset sailing',
+    subtitle: 'Floral gardens, JBR Beach, Package B sunset sailing & flowers waiting at the hotel',
     badge: 'Book First!',
     accent: 'from-amber-500/25 to-slate-900',
     blocks: [
@@ -200,8 +200,19 @@ const TRIP_DAYS = [
         cost: 'AED 398 (for two)',
         type: 'yacht',
         details:
-          'Arrive at Dubai Marina 45–60 minutes before boarding. Upgrade Package B (AED 199/person) includes dinner onboard—which can offset one fast-food dinner (~AED 64 for two).',
+          'Arrive at Dubai Marina 45–60 minutes before boarding. Upgrade Package B (AED 199/person) includes dinner onboard—which offsets one fast-food dinner (~AED 64 for two, already applied in the budget below).',
         tip: 'Book this first! Sunday 14 Feb sunset slots fill up fastest. Confirm exact boarding and iftar/dinner timing.',
+      },
+      {
+        id: 'sun-4',
+        time: 'Evening (while you sail)',
+        title: 'Valentine’s Flowers Waiting at the Hotel',
+        location: 'Golden Tulip Media Hotel reception',
+        cost: 'AED 185',
+        type: 'activity',
+        details:
+          'Order 12 red roses (AED 185, free Dubai delivery and message card, no Valentine’s surcharge) for Sunday-evening delivery to the hotel while you are out on the yacht, so the flowers are waiting when you get back.',
+        tip: 'Order early for a 14 Feb slot, and confirm with the hotel beforehand that reception will hold the bouquet or place it in your room.',
       },
     ],
   },
@@ -289,7 +300,7 @@ const TRIP_DAYS = [
         type: 'transit',
         details:
           'Leave the hotel by about 10:15 to reach Dubai International Airport by 11:30 for your 14:20 flight.',
-        tip: 'its 14:20 Dubai time',
+        tip: '14:20 is the Dubai departure time — arrive at DXB by 11:30.',
       },
     ],
   },
@@ -301,6 +312,13 @@ const INITIAL_CHECKLIST = [
     label: 'Book Package B Sunset Shared Yacht Dinner (Sun 14 Feb)',
     tag: 'Priority #1',
     note: 'Sunday sunset slot fills earliest. Confirm boarding & iftar/dinner timing.',
+    done: false,
+  },
+  {
+    id: 'chk-flowers',
+    label: 'Order Valentine’s flowers for hotel delivery (Sun 14 Feb evening)',
+    tag: 'Priority #2',
+    note: '12 red roses, AED 185 with free Dubai delivery. Confirm the hotel will hold them or place them in the room.',
     done: false,
   },
   {
@@ -325,11 +343,11 @@ const INITIAL_CHECKLIST = [
     done: false,
   },
   {
-    id: 'chk-flight',
-    label: 'Confirm 14:35 Tue 16 Feb return flight is Dubai departure',
-    tag: 'Action',
-    note: 'Double-check ticket confirmation so airport transfer timing is exact.',
-    done: false,
+    id: 'chk-flight-confirmed',
+    label: 'Return flight confirmed: departs Dubai 14:20 Tue 16 Feb',
+    tag: 'Confirmed',
+    note: 'Leave the hotel by 10:15 to reach DXB by 11:30.',
+    done: true,
   },
   {
     id: 'chk-visa',
@@ -380,7 +398,9 @@ export default function App() {
   // Exchange rate & budget stress-test state
   const [exchangeRate, setExchangeRate] = useState(4.82);
   const [includeYachtPackageB, setIncludeYachtPackageB] = useState(true);
-  const [offsetOneDinner, setOffsetOneDinner] = useState(false);
+  const [offsetOneDinner, setOffsetOneDinner] = useState(true);
+  const [includeArrivalTaxi, setIncludeArrivalTaxi] = useState(true);
+  const [includeValentineFlowers, setIncludeValentineFlowers] = useState(true);
   const [includeGlobalVillage, setIncludeGlobalVillage] = useState(false);
   const [higherSpendMode, setHigherSpendMode] = useState(false);
 
@@ -396,7 +416,14 @@ export default function App() {
   const [checklist, setChecklist] = useState(() => {
     try {
       const saved = localStorage.getItem('dubai_2027_checklist');
-      return saved ? JSON.parse(saved) : INITIAL_CHECKLIST;
+      if (!saved) return INITIAL_CHECKLIST;
+      // Merge so newly added checklist items appear for returning visitors,
+      // while keeping their saved done/undone state for existing items.
+      const savedById = new Map(JSON.parse(saved).map((item) => [item.id, item]));
+      return INITIAL_CHECKLIST.map((item) => ({
+        ...item,
+        done: savedById.get(item.id)?.done ?? item.done,
+      }));
     } catch {
       return INITIAL_CHECKLIST;
     }
@@ -434,14 +461,24 @@ export default function App() {
     const baseTransit = 290;
     const baseFood = 530;
     const dinnerOffset = includeYachtPackageB && offsetOneDinner ? 64 : 0;
+    // Official airport taxi ~AED 110 all-in, replacing the AED 15 metro fare for two
+    const arrivalTaxiNet = includeArrivalTaxi ? 95 : 0;
+    const valentineFlowers = includeValentineFlowers ? 185 : 0;
     const globalVillageTickets = includeGlobalVillage ? 50 : 0;
     const globalVillageTaxi = includeGlobalVillage ? 60 : 0;
-    // Higher spend mode simulates sit-down meals & extra late-night taxis up to ~AED 2,200 baseline
+    // Higher spend mode simulates sit-down meals & extra late-night taxis
     const extraSitDownAndCabs = higherSpendMode ? 366 : 0;
 
     const eventsTotalAED =
-      burjKhalifa + desertSafari + yacht + miracleGarden + dubaiFrame + globalVillageTickets;
-    const transitTotalAED = baseTransit + globalVillageTaxi + (higherSpendMode ? 120 : 0);
+      burjKhalifa +
+      desertSafari +
+      yacht +
+      miracleGarden +
+      dubaiFrame +
+      valentineFlowers +
+      globalVillageTickets;
+    const transitTotalAED =
+      baseTransit + arrivalTaxiNet + globalVillageTaxi + (higherSpendMode ? 120 : 0);
     const foodTotalAED = baseFood - dinnerOffset + (higherSpendMode ? 246 : 0);
 
     const totalAED = eventsTotalAED + transitTotalAED + foodTotalAED;
@@ -458,6 +495,8 @@ export default function App() {
       yacht,
       miracleGarden,
       dubaiFrame,
+      valentineFlowers,
+      arrivalTaxiNet,
       baseTransit,
       globalVillageTickets,
       globalVillageTaxi,
@@ -477,6 +516,8 @@ export default function App() {
     exchangeRate,
     includeYachtPackageB,
     offsetOneDinner,
+    includeArrivalTaxi,
+    includeValentineFlowers,
     includeGlobalVillage,
     higherSpendMode,
   ]);
@@ -579,8 +620,8 @@ export default function App() {
                     Return • Tue 16 Feb
                   </span>
                   <p className="text-slate-100 mt-0.5">
-                    Flight at <span className="font-semibold text-amber-200">14:35</span>{' '}
-                    <span className="text-amber-400/90">(confirm DXB departure)</span>
+                    Departs DXB <span className="font-semibold text-amber-200">14:20</span>{' '}
+                    <span className="text-slate-400">Dubai time</span>
                   </p>
                 </div>
                 <p className="text-slate-400 text-[11px]">
@@ -599,7 +640,8 @@ export default function App() {
                 <li className="flex items-start gap-2">
                   <span className="mt-1 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
                   <span>
-                    <strong className="text-white">Nol Silver card</strong> (~AED 25 each) at DXB for Red & Green Line metro.
+                    <strong className="text-white">Arrival taxi</strong> from the official DXB rank (~AED 110), then{' '}
+                    <strong className="text-white">Nol Silver cards</strong> (~AED 25 each) at Dubai Internet City on Friday for Red & Green Line metro.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -807,7 +849,43 @@ export default function App() {
                   <span className="text-emerald-300 font-normal">(-AED 64)</span>
                 </div>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Removes ~AED 32 per person from your 7-meal food count.
+                  ON by default. Removes ~AED 32 per person from your 7-meal food count.
+                </p>
+              </div>
+            </label>
+
+            <label className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 hover:border-amber-500/40 cursor-pointer transition">
+              <input
+                type="checkbox"
+                checked={includeArrivalTaxi}
+                onChange={(e) => setIncludeArrivalTaxi(e.target.checked)}
+                className="mt-1 w-4 h-4 accent-amber-400 rounded cursor-pointer"
+              />
+              <div>
+                <div className="text-sm font-semibold text-white">
+                  Arrival Airport Taxi{' '}
+                  <span className="text-amber-300 font-normal">(+AED 95 net)</span>
+                </div>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  ON by default. Official DXB rank taxi ~AED 110, replacing the AED 15 metro fare for two on arrival night.
+                </p>
+              </div>
+            </label>
+
+            <label className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 hover:border-amber-500/40 cursor-pointer transition">
+              <input
+                type="checkbox"
+                checked={includeValentineFlowers}
+                onChange={(e) => setIncludeValentineFlowers(e.target.checked)}
+                className="mt-1 w-4 h-4 accent-amber-400 rounded cursor-pointer"
+              />
+              <div>
+                <div className="text-sm font-semibold text-white">
+                  Valentine’s Flowers at Hotel{' '}
+                  <span className="text-amber-300 font-normal">(+AED 185)</span>
+                </div>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  ON by default. 12 red roses delivered to the hotel Sunday evening, free Dubai delivery and message card.
                 </p>
               </div>
             </label>
@@ -843,7 +921,7 @@ export default function App() {
                   <span className="text-orange-300 font-normal">(+AED 366)</span>
                 </div>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Stress-tests sit-down meals & extra late-night taxis (~AED 2,200 base).
+                  Stress-tests sit-down meals & extra late-night taxis on top of the current plan.
                 </p>
               </div>
             </label>
@@ -894,6 +972,18 @@ export default function App() {
                   <td className="py-3 px-4 text-right font-mono">106</td>
                   <td className="py-3 px-4 text-right font-mono">{formatZAR(106 * exchangeRate)}</td>
                 </tr>
+                {includeValentineFlowers && (
+                  <tr>
+                    <td className="py-3 px-4 text-slate-200">
+                      Valentine’s Flowers{' '}
+                      <span className="text-xs text-slate-400">(12 red roses, hotel delivery Sun evening)</span>
+                    </td>
+                    <td className="py-3 px-4 text-right font-mono">{budget.valentineFlowers}</td>
+                    <td className="py-3 px-4 text-right font-mono">
+                      {formatZAR(budget.valentineFlowers * exchangeRate)}
+                    </td>
+                  </tr>
+                )}
                 {includeGlobalVillage && (
                   <tr className="bg-amber-500/5">
                     <td className="py-3 px-4 text-amber-200">Global Village Tickets (Weekday Add-On)</td>
@@ -907,7 +997,12 @@ export default function App() {
                   <td className="py-3 px-4 text-slate-200">
                     Metro, Taxis & Abra{' '}
                     <span className="text-xs text-slate-400">
-                      {includeGlobalVillage ? '(incl. ~AED 60 Global Village taxi)' : '(base estimate)'}
+                      {[
+                        includeArrivalTaxi && 'incl. +AED 95 net arrival taxi',
+                        includeGlobalVillage && 'incl. ~AED 60 Global Village taxi',
+                      ]
+                        .filter(Boolean)
+                        .join(', ') || '(base estimate)'}
                     </span>
                   </td>
                   <td className="py-3 px-4 text-right font-mono">{budget.transitNetAED}</td>
